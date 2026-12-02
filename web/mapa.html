@@ -131,14 +131,237 @@
 
     /* Caixa de Mensagem de Erro */
     #erro {
-      bottom: 24px;
-      right: 24px;
+      top: 68px;
+      left: 56px;
       background: #fef2f2;
       color: #991b1b;
       border: 1px solid #fecaca;
       display: none;
       max-width: 340px;
       line-height: 1.4;
+    }
+
+    /* Legenda de Destaques da IA */
+    #legenda-custom {
+      display: none;
+      margin-top: 8px;
+    }
+
+    .leg-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      color: #334155;
+      margin-bottom: 5px;
+    }
+
+    .leg-cor {
+      width: 14px;
+      height: 14px;
+      border-radius: 4px;
+      flex-shrink: 0;
+      border: 1px solid rgba(0, 0, 0, 0.2);
+    }
+
+    .btn-limpar-leg {
+      margin-top: 6px;
+      width: 100%;
+      padding: 5px 8px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      background: #f8fafc;
+      color: #334155;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-limpar-leg:hover {
+      background: #e2e8f0;
+    }
+
+    /* Chatbot IA Flutuante */
+    #chat-fab {
+      position: absolute;
+      bottom: 24px;
+      right: 14px;
+      z-index: 1050;
+      padding: 11px 18px;
+      background: #1e3a8a;
+      color: #ffffff;
+      border: none;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.28);
+      display: none;
+      align-items: center;
+      gap: 8px;
+    }
+
+    #chat-fab:hover {
+      background: #1d4ed8;
+    }
+
+    #chat-box {
+      position: absolute;
+      bottom: 24px;
+      right: 14px;
+      z-index: 1050;
+      width: 370px;
+      max-width: calc(100vw - 28px);
+      height: 460px;
+      max-height: calc(100vh - 110px);
+      background: #ffffff;
+      border-radius: 12px;
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.22);
+      border: 1px solid rgba(0, 0, 0, 0.1);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    #chat-header {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+      color: #ffffff;
+      padding: 11px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    #chat-header strong {
+      font-size: 14px;
+    }
+
+    .chat-header-btns {
+      display: flex;
+      gap: 6px;
+    }
+
+    .chat-header-btns button {
+      background: rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+      border: none;
+      border-radius: 6px;
+      padding: 4px 8px;
+      font-size: 12px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .chat-header-btns button:hover {
+      background: rgba(255, 255, 255, 0.3);
+    }
+
+    #chat-sugestoes {
+      padding: 8px 10px;
+      background: #f8fafc;
+      border-bottom: 1px solid #e2e8f0;
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      flex-shrink: 0;
+    }
+
+    .chip {
+      white-space: nowrap;
+      padding: 4px 10px;
+      border: 1px solid #cbd5e1;
+      border-radius: 999px;
+      background: #ffffff;
+      color: #334155;
+      font-size: 11.5px;
+      cursor: pointer;
+    }
+
+    .chip:hover {
+      border-color: #2563eb;
+      color: #1d4ed8;
+    }
+
+    #chat-msgs {
+      flex: 1;
+      padding: 12px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      background: #f8fafc;
+    }
+
+    .msg-item {
+      max-width: 88%;
+      padding: 9px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      line-height: 1.45;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .msg-user {
+      align-self: flex-end;
+      background: #2563eb;
+      color: #ffffff;
+      border-bottom-right-radius: 3px;
+    }
+
+    .msg-bot {
+      align-self: flex-start;
+      background: #ffffff;
+      color: #1e293b;
+      border: 1px solid #e2e8f0;
+      border-bottom-left-radius: 3px;
+    }
+
+    .msg-acoes {
+      margin-top: 6px;
+      font-size: 11px;
+      color: #475569;
+      background: #f1f5f9;
+      padding: 4px 8px;
+      border-radius: 6px;
+    }
+
+    #chat-form {
+      display: flex;
+      gap: 8px;
+      padding: 10px;
+      background: #ffffff;
+      border-top: 1px solid #e2e8f0;
+    }
+
+    #chat-input {
+      flex: 1;
+      padding: 8px 10px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 13px;
+      outline: none;
+    }
+
+    #chat-input:focus {
+      border-color: #2563eb;
+    }
+
+    #chat-enviar {
+      padding: 8px 14px;
+      background: #2563eb;
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    #chat-enviar:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
     }
   </style>
 </head>
@@ -163,15 +386,43 @@
   <!-- Legenda de Cores -->
   <div id="legenda" class="caixa">
     <div id="legenda-titulo">Taxa de desemprego (%)</div>
-    <div id="barra"></div>
-    <div id="escala">
-      <span id="l-min"></span>
-      <span id="l-max"></span>
+    <div id="legenda-padrao">
+      <div id="barra"></div>
+      <div id="escala">
+        <span id="l-min"></span>
+        <span id="l-max"></span>
+      </div>
     </div>
+    <div id="legenda-custom"></div>
   </div>
 
   <!-- Caixa de Erro -->
   <div id="erro" class="caixa"></div>
+
+  <!-- Botão Flutuante e Painel do Chatbot IA -->
+  <button id="chat-fab" type="button">Assistente IA</button>
+  <div id="chat-box">
+    <div id="chat-header">
+      <strong>Assistente IA — Mapa</strong>
+      <div class="chat-header-btns">
+        <button id="chat-limpar-mapa" type="button" title="Restaurar cores padrão do mapa">Limpar cores</button>
+        <button id="chat-fechar" type="button" title="Minimizar chat">&mdash;</button>
+      </div>
+    </div>
+    <div id="chat-sugestoes">
+      <button class="chip" type="button" data-prompt="Pinte de roxo os 5 estados com maior desemprego">Top 5 desemprego</button>
+      <button class="chip" type="button" data-prompt="Pinte o Sul de azul e o Nordeste de laranja">Sul vs Nordeste</button>
+      <button class="chip" type="button" data-prompt="Abra Pernambuco e destaque os 3 municípios com maior desemprego de vermelho">Municípios de PE</button>
+      <button class="chip" type="button" data-prompt="Limpe todos os destaques do mapa">Limpar mapa</button>
+    </div>
+    <div id="chat-msgs">
+      <div class="msg-item msg-bot">Olá! Posso consultar os dados do Oracle e destacar estados ou municípios no mapa. Experimente pedir algo como "pinte os estados do Nordeste com desemprego acima de 8% de vermelho".</div>
+    </div>
+    <form id="chat-form">
+      <input id="chat-input" type="text" placeholder="Peça para analisar ou colorir o mapa..." autocomplete="off" required>
+      <button id="chat-enviar" type="submit">Enviar</button>
+    </form>
+  </div>
 
   <!-- Script Leaflet.js -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
@@ -192,9 +443,17 @@
     let map;
     let camada;
     let nivel = 'BR';
+    let ufAtual = null;
     let dados = {};
     let faixa = { min: 0, max: 1 };
     let selecionada = null;
+    let destaquesEstados = {};
+    let esmaecerEstados = false;
+    let legendaEstados = [];
+    let destaquesMunicipios = {};
+    let esmaecerMunicipios = false;
+    let legendaMunicipios = [];
+    const historicoChat = [];
 
     const $ = id => document.getElementById(id);
     const fmt = (n, d = 0) => Number(n).toLocaleString('pt-BR', { minimumFractionDigits: d, maximumFractionDigits: d });
@@ -232,16 +491,119 @@
       return nivel === 'BR' ? UF_POR_COD[cod] : cod;
     }
 
+    function pesoBorda(destacado, sel) {
+      const z = map ? map.getZoom() : 4;
+      if (sel) return z <= 5 ? 1.5 : 2.5;
+      if (nivel === 'UF') {
+        if (z <= 5) return 0.25;
+        if (z <= 7) return destacado ? 0.55 : 0.4;
+        return destacado ? 1.0 : 0.7;
+      }
+      if (z <= 4) return destacado ? 0.9 : 0.5;
+      return destacado ? 1.4 : 0.8;
+    }
+
     // Estilo visual de cada polígono
     function estilo(f) {
-      const sel = selecionada === chave(f);
-      const d = dados[chave(f)];
+      const k = chave(f);
+      const sel = selecionada === k;
+      const d = dados[k];
+
+      if (nivel === 'BR' && Object.keys(destaquesEstados).length > 0) {
+        const corCustom = destaquesEstados[k];
+        if (corCustom) {
+          return {
+            fillColor: corCustom,
+            fillOpacity: 0.88,
+            color: sel ? '#0f172a' : '#ffffff',
+            weight: pesoBorda(true, sel)
+          };
+        }
+        if (esmaecerEstados) {
+          return {
+            fillColor: '#cbd5e1',
+            fillOpacity: 0.35,
+            color: '#ffffff',
+            weight: pesoBorda(false, sel)
+          };
+        }
+      }
+
+      if (nivel === 'UF' && Object.keys(destaquesMunicipios).length > 0) {
+        const corCustom = destaquesMunicipios[k];
+        if (corCustom) {
+          return {
+            fillColor: corCustom,
+            fillOpacity: 0.9,
+            color: sel ? '#0f172a' : '#ffffff',
+            weight: pesoBorda(true, sel)
+          };
+        }
+        if (esmaecerMunicipios) {
+          return {
+            fillColor: '#cbd5e1',
+            fillOpacity: 0.35,
+            color: '#ffffff',
+            weight: pesoBorda(false, sel)
+          };
+        }
+      }
+
       return {
         fillColor: cor(d && d.taxa),
         fillOpacity: 0.75,
-        color: '#ffffff',
-        weight: sel ? 3 : 0.6
+        color: sel ? '#0f172a' : '#ffffff',
+        weight: pesoBorda(false, sel)
       };
+    }
+
+    function atualizarLegenda() {
+      const itens = nivel === 'BR' ? legendaEstados : legendaMunicipios;
+      const padrao = $('legenda-padrao');
+      const custom = $('legenda-custom');
+
+      if (!itens.length) {
+        $('legenda-titulo').textContent = 'Taxa de desemprego (%)';
+        padrao.style.display = 'block';
+        custom.style.display = 'none';
+        custom.textContent = '';
+        return;
+      }
+
+      $('legenda-titulo').textContent = 'Destaques no mapa';
+      padrao.style.display = 'none';
+      custom.style.display = 'block';
+      custom.textContent = '';
+
+      itens.forEach(item => {
+        const row = document.createElement('div');
+        row.className = 'leg-item';
+        const sw = document.createElement('span');
+        sw.className = 'leg-cor';
+        sw.style.backgroundColor = item.cor;
+        const lbl = document.createElement('span');
+        lbl.textContent = item.rotulo;
+        row.append(sw, lbl);
+        custom.append(row);
+      });
+
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'btn-limpar-leg';
+      btn.textContent = 'Restaurar cores padrão';
+      btn.onclick = limparDestaques;
+      custom.append(btn);
+    }
+
+    function limparDestaques() {
+      destaquesEstados = {};
+      esmaecerEstados = false;
+      legendaEstados = [];
+      destaquesMunicipios = {};
+      esmaecerMunicipios = false;
+      legendaMunicipios = [];
+      atualizarLegenda();
+      if (camada) camada.setStyle(estilo);
     }
 
     function definirFaixa(valores) {
@@ -281,10 +643,12 @@
     // Carrega a visão nacional (Estados)
     async function carregarBrasil() {
       nivel = 'BR';
+      ufAtual = null;
       selecionada = null;
       $('painel').style.display = 'none';
       $('voltar').style.display = 'none';
       $('titulo').textContent = 'Taxa de desemprego por estado (média dos municípios)';
+      atualizarLegenda();
 
       try {
         const [estados, geo] = await Promise.all([
@@ -307,11 +671,18 @@
 
     // Carrega o detalhamento da UF selecionada (Municípios)
     async function carregarUF(sigla) {
+      if (ufAtual !== sigla) {
+        destaquesMunicipios = {};
+        esmaecerMunicipios = false;
+        legendaMunicipios = [];
+      }
       nivel = 'UF';
+      ufAtual = sigla;
       selecionada = null;
       $('painel').style.display = 'none';
       $('voltar').style.display = 'inline-block';
       $('titulo').textContent = 'Municípios de ' + sigla;
+      atualizarLegenda();
 
       try {
         const [muns, geo] = await Promise.all([
@@ -373,9 +744,190 @@
     });
 
     map.attributionControl.addAttribution('Malhas: IBGE | Dados: Oracle IBGE_DESEMPREGO');
+    map.on('zoomend', () => {
+      if (camada) camada.setStyle(estilo);
+    });
 
     $('voltar').onclick = carregarBrasil;
     carregarBrasil();
+
+    // ===== CHATBOT IA E EXECUCAO DE ACOES NO MAPA =====
+    async function aplicarAcoesMapa(acoes) {
+      if (!Array.isArray(acoes) || !acoes.length) return;
+
+      for (const acao of acoes) {
+        if (acao.tipo === 'limpar_destaques') {
+          limparDestaques();
+        } else if (acao.tipo === 'voltar_brasil') {
+          if (acao.limpar_destaques) {
+            destaquesEstados = {};
+            esmaecerEstados = false;
+            legendaEstados = [];
+            destaquesMunicipios = {};
+            esmaecerMunicipios = false;
+            legendaMunicipios = [];
+          }
+          if (nivel !== 'BR') await carregarBrasil();
+          else {
+            atualizarLegenda();
+            if (camada) camada.setStyle(estilo);
+          }
+        } else if (acao.tipo === 'abrir_estado') {
+          await carregarUF(acao.sigla);
+        } else if (acao.tipo === 'destacar_estados') {
+          if (nivel !== 'BR') await carregarBrasil();
+          if (acao.substituir !== false) {
+            destaquesEstados = {};
+            legendaEstados = [];
+          }
+          esmaecerEstados = Boolean(acao.esmaecer_outros);
+          for (const g of acao.grupos || []) {
+            for (const s of g.siglas || []) {
+              destaquesEstados[s] = g.cor;
+            }
+            legendaEstados.push({ cor: g.cor, rotulo: g.rotulo || (g.siglas || []).join(', ') });
+          }
+          atualizarLegenda();
+          if (camada) camada.setStyle(estilo);
+        } else if (acao.tipo === 'destacar_municipios') {
+          if (acao.substituir !== false) {
+            destaquesMunicipios = {};
+            legendaMunicipios = [];
+          }
+          if (acao.uf && (nivel !== 'UF' || ufAtual !== acao.uf)) {
+            const tempMap = {};
+            const tempLeg = [];
+            for (const g of acao.grupos || []) {
+              for (const cod of g.codigos_ibge || []) tempMap[cod] = g.cor;
+              tempLeg.push({ cor: g.cor, rotulo: g.rotulo || '' });
+            }
+            await carregarUF(acao.uf);
+            destaquesMunicipios = tempMap;
+            legendaMunicipios = tempLeg;
+          } else {
+            for (const g of acao.grupos || []) {
+              for (const cod of g.codigos_ibge || []) {
+                destaquesMunicipios[cod] = g.cor;
+              }
+              legendaMunicipios.push({ cor: g.cor, rotulo: g.rotulo || '' });
+            }
+          }
+          esmaecerMunicipios = Boolean(acao.esmaecer_outros);
+          atualizarLegenda();
+          if (camada) camada.setStyle(estilo);
+        } else if (acao.tipo === 'focar_municipio') {
+          if (acao.uf && (nivel !== 'UF' || ufAtual !== acao.uf)) {
+            await carregarUF(acao.uf);
+          }
+          selecionada = acao.codigo_ibge;
+          if (camada) {
+            camada.setStyle(estilo);
+            camada.eachLayer(layer => {
+              if (layer.feature && Number(layer.feature.properties.codarea) === acao.codigo_ibge && layer.getBounds) {
+                map.fitBounds(layer.getBounds(), { maxZoom: 10 });
+              }
+            });
+          }
+          await abrirMunicipio(acao.codigo_ibge);
+        }
+      }
+    }
+
+    function adicionarMensagemChat(papel, texto, acoes = []) {
+      const box = $('chat-msgs');
+      const div = document.createElement('div');
+      div.className = 'msg-item ' + (papel === 'user' ? 'msg-user' : 'msg-bot');
+      div.textContent = texto;
+
+      if (acoes.length) {
+        const badge = document.createElement('div');
+        badge.className = 'msg-acoes';
+        badge.textContent = 'Ações no mapa: ' + acoes.map(a => a.tipo).join(', ');
+        div.appendChild(badge);
+      }
+
+      box.appendChild(div);
+      box.scrollTop = box.scrollHeight;
+      return div;
+    }
+
+    async function enviarMensagemChat(texto) {
+      const msg = String(texto || '').trim();
+      if (!msg) return;
+
+      const input = $('chat-input');
+      const btn = $('chat-enviar');
+      adicionarMensagemChat('user', msg);
+      input.value = '';
+      input.disabled = true;
+      btn.disabled = true;
+      btn.textContent = '...';
+
+      const placeholder = adicionarMensagemChat('model', 'Consultando dados e analisando...');
+
+      try {
+        const r = await fetch('/api/chat', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            mensagem: msg,
+            historico: historicoChat.slice(-8),
+            contexto_mapa: {
+              nivel,
+              uf_atual: ufAtual,
+              selecionada
+            }
+          })
+        });
+        const data = await r.json();
+        if (!r.ok || data.erro) {
+          placeholder.textContent = 'Erro: ' + (data.erro || ('HTTP ' + r.status));
+        } else {
+          placeholder.textContent = data.resposta;
+          if (Array.isArray(data.acoes) && data.acoes.length) {
+            const badge = document.createElement('div');
+            badge.className = 'msg-acoes';
+            badge.textContent = 'Ações no mapa: ' + data.acoes.map(a => a.tipo).join(', ');
+            placeholder.appendChild(badge);
+            await aplicarAcoesMapa(data.acoes);
+          }
+          historicoChat.push({ papel: 'user', texto: msg });
+          historicoChat.push({ papel: 'model', texto: data.resposta });
+        }
+      } catch (err) {
+        placeholder.textContent = 'Falha ao conectar com o servidor: ' + err.message;
+      } finally {
+        input.disabled = false;
+        btn.disabled = false;
+        btn.textContent = 'Enviar';
+        input.focus();
+      }
+    }
+
+    $('chat-form').addEventListener('submit', ev => {
+      ev.preventDefault();
+      enviarMensagemChat($('chat-input').value);
+    });
+
+    document.querySelectorAll('.chip[data-prompt]').forEach(chip => {
+      chip.addEventListener('click', () => enviarMensagemChat(chip.dataset.prompt));
+    });
+
+    $('chat-limpar-mapa').addEventListener('click', limparDestaques);
+    $('chat-fechar').addEventListener('click', () => {
+      $('chat-box').style.display = 'none';
+      $('chat-fab').style.display = 'flex';
+    });
+    $('chat-fab').addEventListener('click', () => {
+      $('chat-fab').style.display = 'none';
+      $('chat-box').style.display = 'flex';
+      $('chat-input').focus();
+    });
+
+    if (window.innerWidth < 768) {
+      $('chat-box').style.display = 'none';
+      $('chat-fab').style.display = 'flex';
+    }
   </script>
 </body>
 </html>
